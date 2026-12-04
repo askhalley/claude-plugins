@@ -1,0 +1,102 @@
+{
+  "name": "askhalley",
+  "owner": {
+    "name": "AskHalley"
+  },
+  "metadata": {
+    "description": "The agent skills AskHalley works with, read straight from each skill's upstream repo."
+  },
+  "plugins": [
+    {
+      "name": "askhalley-matt",
+      "description": "Matt Pocock's engineering and productivity skills (all but to-questionnaire), following mattpocock/skills main.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/mattpocock/skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./engineering/ask-matt",
+        "./engineering/code-review",
+        "./engineering/codebase-design",
+        "./engineering/diagnosing-bugs",
+        "./engineering/domain-modeling",
+        "./engineering/grill-with-docs",
+        "./engineering/implement",
+        "./engineering/implement-spec",
+        "./engineering/improve-codebase-architecture",
+        "./engineering/pr",
+        "./engineering/prototype",
+        "./engineering/research",
+        "./engineering/retro",
+        "./engineering/setup-matt-pocock-skills",
+        "./engineering/tdd",
+        "./engineering/to-spec",
+        "./engineering/to-tickets",
+        "./engineering/triage",
+        "./engineering/wayfinder",
+        "./engineering/wizard",
+        "./productivity/grill-me",
+        "./productivity/grilling",
+        "./productivity/handoff",
+        "./productivity/teach",
+        "./productivity/wait-what",
+        "./productivity/writing-for-agents"
+      ]
+    },
+    {
+      "name": "askhalley-cloudflare",
+      "description": "Cloudflare skills for AskHalley's stack: cf CLI, Workers, Durable Objects, Wrangler, Email Service and web performance.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/cloudflare/skills.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./cf-cli",
+        "./workers-best-practices",
+        "./durable-objects",
+        "./wrangler",
+        "./cloudflare-email-service",
+        "./web-perf"
+      ]
+    },
+    {
+      "name": "askhalley-shadcn",
+      "description": "The shadcn skill from shadcn/ui.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/shadcn/ui.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./shadcn"
+      ]
+    },
+    {
+      "name": "askhalley-no-ai-slop",
+      "description": "The no-ai-slop writing skill from petergyang/no-ai-slop.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/petergyang/no-ai-slop.git",
+        "path": "skills"
+      },
+      "skills": [
+        "./no-ai-slop"
+      ]
+    },
+    {
+      "name": "askhalley-ui-sdk",
+      "description": "The ui-sdk skill, pinned to the @ui-sdk/core release AskHalley installs.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/vercel-labs/ui.git",
+        "path": "packages/core/skills",
+        "ref": "@ui-sdk/core@0.1.0-beta.20"
+      },
+      "skills": [
+        "./ui-sdk"
+      ]
+    }
+  ]
+}
