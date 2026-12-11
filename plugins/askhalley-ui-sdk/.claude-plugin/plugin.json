@@ -1,0 +1,7 @@
+{
+  "name": "askhalley-ui-sdk",
+  "description": "The ui-sdk skill, pinned to the @ui-sdk/core release AskHalley installs.",
+  "author": {
+    "name": "vercel-labs"
+  }
+}

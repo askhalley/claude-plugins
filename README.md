@@ -1,8 +1,10 @@
 # AskHalley Claude plugins
 
-A Claude Code plugin marketplace with the agent skills AskHalley works with. It copies no skill:
-each plugin points at a folder of the skill's upstream repo (`git-subdir`) and lists the skills it
-loads, so an update brings the upstream's latest commit.
+A Claude plugin marketplace with the agent skills AskHalley works with. Each plugin is a copy of
+skills from their upstream repo, kept in `plugins/<name>/` with the upstream's license and an
+`UPSTREAM.md` naming the commit it came from. The copy, rather than a `git-subdir` source, is what
+lets the marketplace load on claude.ai and in Claude Code cloud sessions, which reject or skip
+external sources; the plugins enabled on a claude.ai account sync into Claude Code too.
 
 | Plugin | Upstream | Skills | Follows |
 | --- | --- | --- | --- |
@@ -13,6 +15,11 @@ loads, so an update brings the upstream's latest commit.
 | `askhalley-ui-sdk` | `vercel-labs/ui` | `ui-sdk` | the `@ui-sdk/core` tag AskHalley installs |
 
 ## Use it
+
+On claude.ai: Customize > Plugins > Add marketplace, `askhalley/claude-plugins`, then turn on the
+plugins. They load in claude.ai, in Claude Code cloud sessions and, synced, in local Claude Code.
+
+In Claude Code:
 
 ```bash
 claude plugin marketplace add askhalley/claude-plugins
@@ -35,9 +42,17 @@ or turn on auto-update for this marketplace in `/plugin` > Marketplaces.
 
 ## Change it
 
-- Add or drop a skill: edit its plugin's `skills` list in `.claude-plugin/marketplace.json`. Paths
-  are relative to the plugin's `path` in the upstream repo.
+`upstreams.json` is the source of truth. `scripts/sync.mjs` (Node 24, no dependencies) copies each
+plugin's skills from its upstream into `plugins/` and rewrites `.claude-plugin/marketplace.json`.
+Never edit `plugins/` by hand: the next sync overwrites it.
+
+- Add or drop a skill: edit its plugin's `skills` list in `upstreams.json` (paths relative to the
+  plugin's `path` in the upstream repo), then run `node scripts/sync.mjs`.
+- The `Sync upstream skills` workflow runs every Monday and by hand. When an upstream changed, it
+  opens or updates the `sync/upstreams` pull request. Read the diff before merging: it is
+  third-party text that loads into agents.
 - `askhalley-ui-sdk` follows a tag because the skill documents the ui-sdk release it ships with.
   When AskHalley upgrades `@ui-sdk/core`, move `ref` to the new `@ui-sdk/core@<version>` tag.
-- Check with `claude plugin validate .`. It can't read upstream paths, so it warns
-  `pathsNotRead` for every skill; install the plugin to see what loads.
+- No plugin sets a `version`, so Claude Code versions each one by commit and a merged sync reaches
+  installs without a bump.
+- Check with `claude plugin validate .`.

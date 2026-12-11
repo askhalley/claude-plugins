@@ -1,0 +1,7 @@
+{
+  "name": "askhalley-cloudflare",
+  "description": "Cloudflare skills for AskHalley's stack: cf CLI, Workers, Durable Objects, Wrangler, Email Service and web performance.",
+  "author": {
+    "name": "cloudflare"
+  }
+}
